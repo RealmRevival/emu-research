@@ -43,3 +43,14 @@ The reader records call arguments and rejects unsupported headers and backward j
 Run cargo test --locked and cargo clippy --all-targets --locked -- -D warnings.
 With PYTHONPATH set to python, run python -m unittest discover -s tests.
 Licensed under AGPL-3.0-only.
+
+## Optional static analysis and Codex integration
+
+The four Ghidra scripts under tools/ghidra are for offline, authorized fixtures.
+Set GHIDRA_INSTALL_DIR and JAVA_HOME to use the Windows wrapper tools/decomp.ps1.
+It requires an explicit input file and output path and uses a disposable project.
+It keeps diagnostics in the workspace. Pseudocode is a reconstruction.
+ApplySymbols and ApplyStubNames consume your local TSVs, described in their headers.
+No symbol databases, analyzed files or reconstructed outputs are shipped.
+
+To use the optional Codex workflow, copy skills/emulator-research to your local skills folder.
