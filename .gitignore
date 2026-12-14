@@ -1,0 +1,5 @@
+/target/
+/research/
+*.local.*
+__pycache__/
+*.pyc

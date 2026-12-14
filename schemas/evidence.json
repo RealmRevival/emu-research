@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "game",
+    "build",
+    "file",
+    "sha256",
+    "kind",
+    "claim",
+    "source"
+  ],
+  "properties": {
+    "game": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "file": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "observed",
+        "reconstructed",
+        "hypothesis"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}
