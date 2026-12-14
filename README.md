@@ -30,7 +30,16 @@ Describe one claim per file and identify the test or document in the source fiel
 The verifier checks provenance against the supplied manifest. It cannot certify the claim or the state of a live client.
 See [manifest](schemas/manifest.json) and [evidence](schemas/evidence.json) schemas.
 
+## Data-only Lua reader
+
+Add the python directory to the import path of the export tool. Import
+`emu_research.luadata.calls(path)` to read recorded calls or use `loads(bytes)` to read globals.
+This Python 3 module handles a restricted Lua 5.1 format with little-endian 32-bit sizes and binary64 numbers.
+Use only trusted local data. It does not invoke Lua or call external functions.
+The reader records call arguments and rejects unsupported headers and backward jumps.
+
 ## Verification
 
 Run cargo test --locked and cargo clippy --all-targets --locked -- -D warnings.
+With PYTHONPATH set to python, run python -m unittest discover -s tests.
 Licensed under AGPL-3.0-only.
