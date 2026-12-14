@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emulator Research"
+  short_description: "Compare local game data and record reproducible evidence"
+  default_prompt: "Use $emulator-research to compare local game data and report observed differences."
